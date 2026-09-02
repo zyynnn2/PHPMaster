@@ -12,11 +12,13 @@ return new class extends Migration
 
             $table->id();
 
-            // users.id is INT
-            $table->integer('user_id');
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
 
-            // exercises.id is INT
-            $table->integer('exercise_id');
+            $table->foreignId('exercise_id')
+                ->constrained('exercises')
+                ->cascadeOnDelete();
 
             $table->integer('score')->default(0);
 
@@ -26,18 +28,6 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // Foreign keys
-            $table->foreign('user_id')
-                ->references('id')
-                ->on('users')
-                ->onDelete('cascade');
-
-            $table->foreign('exercise_id')
-                ->references('id')
-                ->on('exercises')
-                ->onDelete('cascade');
-
-            // Prevent duplicate completion records
             $table->unique(['user_id', 'exercise_id']);
         });
     }

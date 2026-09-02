@@ -12,8 +12,9 @@ return new class extends Migration
 
             $table->id();
 
-            // Match existing users.id = INT(11)
-            $table->integer('user_id');
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->unsignedInteger('lessons_completed')
                 ->default(0);
@@ -30,11 +31,6 @@ return new class extends Migration
             $table->timestamps();
 
             $table->unique('user_id');
-
-            $table->foreign('user_id')
-                ->references('id')
-                ->on('users')
-                ->cascadeOnDelete();
         });
     }
 

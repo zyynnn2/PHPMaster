@@ -11,24 +11,16 @@ return new class extends Migration
         Schema::create('lesson_completions', function (Blueprint $table) {
             $table->id();
 
-            // users.id = INT
-            $table->integer('user_id');
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
 
-            // lessons.id = BIGINT UNSIGNED
-            $table->unsignedBigInteger('lesson_id');
+            $table->foreignId('lesson_id')
+                ->constrained('lessons')
+                ->cascadeOnDelete();
 
             $table->timestamp('completed_at')->nullable();
             $table->timestamps();
-
-            $table->foreign('user_id')
-                ->references('id')
-                ->on('users')
-                ->cascadeOnDelete();
-
-            $table->foreign('lesson_id')
-                ->references('id')
-                ->on('lessons')
-                ->cascadeOnDelete();
 
             $table->unique(['user_id', 'lesson_id']);
         });
