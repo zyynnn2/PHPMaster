@@ -6,6 +6,7 @@ export default defineConfig({
         laravel({
             input: [
                 'public/css/style.css',
+                'public/css/admin.css',
                 'public/js/app.js',
             ],
             refresh: true,

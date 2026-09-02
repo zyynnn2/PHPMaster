@@ -17,7 +17,6 @@
 
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
-<script src="{{ asset('js/admin.js') }}"></script>
 <body>
 
     <div class="admin-badge">
@@ -185,7 +184,7 @@
 
 
     <script src="{{ asset('js/admin.js') }}"></script>
-<script src="{{ asset('js/adminlesson.js') }}"></script>
+<script src="{{ asset('js/adminLesson.js') }}"></script>
 <script src="{{ asset('js/adminExercises.js') }}"></script>
 <script src="{{ asset('js/adminTemplates.js') }}"></script>
 
