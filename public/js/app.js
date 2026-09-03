@@ -2,16 +2,18 @@ import './bootstrap';
 
 document.addEventListener('DOMContentLoaded', () => {
     const sidebar = document.querySelector('.sidebar');
+    const header = document.querySelector('.header');
 
-    if (!sidebar) return;
+    if (!sidebar || !header) return;
 
     const toggle = document.createElement('button');
 
     toggle.className = 'mobile-toggle';
     toggle.innerHTML = '<i class="fas fa-bars"></i>';
     toggle.setAttribute('aria-label', 'Open menu');
+    toggle.type = 'button';
 
-    document.body.appendChild(toggle);
+    header.appendChild(toggle);
 
     toggle.addEventListener('click', () => {
         sidebar.classList.toggle('active');

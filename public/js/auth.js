@@ -231,6 +231,52 @@ function bindAuth() {
         };
     }
 
+        // =====================================================
+    // PASSWORD SHOW / HIDE
+    // =====================================================
+
+    const passwordFields = [
+        document.getElementById("loginPassword"),
+        document.getElementById("signupPassword"),
+        document.getElementById("confirmPassword")
+    ];
+
+    passwordFields.forEach(password => {
+        if (!password || password.dataset.toggleBound) return;
+
+        password.dataset.toggleBound = "true";
+
+        const wrapper = password.parentElement;
+
+        if (!wrapper) return;
+
+        wrapper.style.position = "relative";
+
+        const toggle = document.createElement("button");
+
+        toggle.type = "button";
+        toggle.className = "password-toggle";
+        toggle.innerHTML = '<i class="fas fa-eye"></i>';
+        toggle.setAttribute("aria-label", "Show password");
+
+        wrapper.appendChild(toggle);
+
+        toggle.addEventListener("click", () => {
+            const isPassword = password.type === "password";
+
+            password.type = isPassword ? "text" : "password";
+
+            toggle.innerHTML = isPassword
+                ? '<i class="fas fa-eye-slash"></i>'
+                : '<i class="fas fa-eye"></i>';
+
+            toggle.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+    });
+
 
     // =====================================================
     // LOGIN SWITCH

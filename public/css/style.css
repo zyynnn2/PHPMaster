@@ -628,17 +628,32 @@ body {
 
 .mobile-toggle {
     display: none;
-
     background: none;
-
+    border: none;
     color: var(--text-primary);
-
     font-size: 22px;
-
     cursor: pointer;
+    padding: 8px;
+    touch-action: manipulation;
 }
 
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    z-index: 2;
+}
 
+.password-toggle:hover {
+    color: var(--text-primary);
+}
 /* =========================================================
    MODULE CONTENT
    ========================================================= */
@@ -3366,35 +3381,7 @@ select option {
 
 
 /* MOBILE */
-@media (max-width: 700px) {
 
-    #editorModule .editor-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    #editorModule .editor-actions {
-        width: 100%;
-        overflow-x: auto;
-        padding-bottom: 2px;
-    }
-
-    #editorModule .editor-btn {
-        flex-shrink: 0;
-    }
-
-    #editorModule .code-editor-wrapper {
-        height: 330px;
-    }
-
-    #editorModule .ai-analysis-panel {
-        width: 100%;
-    }
-
-    #editorModule .ai-card-content {
-        min-height: 220px;
-    }
-}
 
 
 /* SMALL MOBILE */
