@@ -28,11 +28,50 @@ class EditorController extends Controller
         'code' => 'required|string',
     ]);
 
+    $code = $request->input('code');
+
+    $filename = 'php_master_' . uniqid() . '.php';
+    $tempPath = storage_path('app/' . $filename);
+
+    file_put_contents($tempPath, $code);
+
+    $output = [];
+    $exitCode = 0;
+
+    // Find PHP executable
+    $phpBinary = trim(shell_exec('command -v php'));
+
+    if (!$phpBinary) {
+        if (file_exists($tempPath)) {
+            unlink($tempPath);
+        }
+
+        return response()->json([
+            'success' => false,
+            'output' => 'PHP executable could not be found on the server.',
+            'errors' => 'PHP executable could not be found on the server.',
+            'exit_code' => 1,
+        ], 500);
+    }
+
+    $command = escapeshellarg($phpBinary)
+        . ' -n '
+        . escapeshellarg($tempPath)
+        . ' 2>&1';
+
+    exec($command, $output, $exitCode);
+
+    if (file_exists($tempPath)) {
+        unlink($tempPath);
+    }
+
+    $result = implode("\n", $output);
+
     return response()->json([
-        'php_binary' => PHP_BINARY,
-        'php_version' => PHP_VERSION,
-        'os' => PHP_OS,
-        'disabled_functions' => ini_get('disable_functions'),
+        'success' => $exitCode === 0,
+        'output' => $result ?: 'Program finished successfully with no output.',
+        'errors' => $exitCode !== 0 ? $result : '',
+        'exit_code' => $exitCode,
     ]);
 }
 
