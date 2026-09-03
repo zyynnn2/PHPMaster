@@ -23,39 +23,18 @@ class EditorController extends Controller
      * ============================================================
      */
     public function run(Request $request)
-    {
-        $request->validate([
-            'code' => 'required|string',
-        ]);
+{
+    $request->validate([
+        'code' => 'required|string',
+    ]);
 
-        $code = $request->input('code');
-
-        $filename = 'php_master_' . uniqid() . '.php';
-        $tempPath = storage_path('app/' . $filename);
-
-        file_put_contents($tempPath, $code);
-
-        $output = [];
-        $exitCode = 0;
-
-        $command =
-            '"' . PHP_BINARY . '" -n "' . $tempPath . '"';
-
-        exec($command . ' 2>&1', $output, $exitCode);
-
-        if (file_exists($tempPath)) {
-            unlink($tempPath);
-        }
-
-        $result = implode("\n", $output);
-
-        return response()->json([
-            'success' => $exitCode === 0,
-            'output' => $result ?: 'Program finished successfully with no output.',
-            'errors' => $exitCode !== 0 ? $result : '',
-            'exit_code' => $exitCode,
-        ]);
-    }
+    return response()->json([
+        'php_binary' => PHP_BINARY,
+        'php_version' => PHP_VERSION,
+        'os' => PHP_OS,
+        'disabled_functions' => ini_get('disable_functions'),
+    ]);
+}
 
 
     /**
