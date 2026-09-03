@@ -14,17 +14,16 @@
             </h1>
 
             <p class="page-subtitle">
-                View your previous exercise submissions
+                View your exercise submissions
             </p>
         </div>
 
-        <a
-            href="{{ route('exercises') }}"
-            class="btn-sm"
-        >
-            <i class="fas fa-code"></i>
-            Exercises
-        </a>
+        <button
+        class="mobile-toggle"
+        type="button"
+    >
+        <i class="fas fa-bars"></i>
+    </button>
 
     </div>
 

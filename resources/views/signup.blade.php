@@ -161,7 +161,49 @@
     </form>
 
 </div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
+    const passwords = [
+        document.getElementById('signupPassword'),
+        document.getElementById('confirmPassword')
+    ];
+
+    passwords.forEach(function (password) {
+        if (!password) return;
+
+        // Create a wrapper around the input
+        const wrapper = document.createElement('div');
+        wrapper.style.position = 'relative';
+        wrapper.style.width = '100%';
+
+        password.parentNode.insertBefore(wrapper, password);
+        wrapper.appendChild(password);
+
+        const toggle = document.createElement('button');
+
+        toggle.type = 'button';
+        toggle.className = 'password-toggle';
+        toggle.innerHTML = '<i class="fas fa-eye"></i>';
+        toggle.setAttribute('aria-label', 'Show password');
+
+        wrapper.appendChild(toggle);
+
+        toggle.addEventListener('click', function () {
+            if (password.type === 'password') {
+                password.type = 'text';
+                toggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                toggle.setAttribute('aria-label', 'Hide password');
+            } else {
+                password.type = 'password';
+                toggle.innerHTML = '<i class="fas fa-eye"></i>';
+                toggle.setAttribute('aria-label', 'Show password');
+            }
+        });
+    });
+
+});
+</script>
 </body>
 
 </html>
