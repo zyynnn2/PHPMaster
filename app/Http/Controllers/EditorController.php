@@ -33,13 +33,30 @@ class EditorController extends Controller
     $filename = 'php_master_' . uniqid() . '.php';
     $tempPath = storage_path('app/' . $filename);
 
-    file_put_contents($tempPath, $code);
+    // Create temporary PHP file
+    if (file_put_contents($tempPath, $code) === false) {
+        return response()->json([
+            'success' => false,
+            'output' => '',
+            'errors' => 'Unable to create temporary PHP file.',
+            'exit_code' => 1,
+        ], 500);
+    }
 
     $output = [];
     $exitCode = 0;
 
-    // Find PHP executable
-    $phpBinary = trim(shell_exec('command -v php'));
+    /*
+    |--------------------------------------------------------------------------
+    | Find PHP executable
+    |--------------------------------------------------------------------------
+    */
+
+    $phpBinary = PHP_BINARY;
+
+    if (!$phpBinary || !is_executable($phpBinary)) {
+        $phpBinary = trim((string) shell_exec('command -v php'));
+    }
 
     if (!$phpBinary) {
         if (file_exists($tempPath)) {
@@ -48,18 +65,31 @@ class EditorController extends Controller
 
         return response()->json([
             'success' => false,
-            'output' => 'PHP executable could not be found on the server.',
+            'output' => '',
             'errors' => 'PHP executable could not be found on the server.',
             'exit_code' => 1,
         ], 500);
     }
 
-    $command = escapeshellarg($phpBinary)
+    /*
+    |--------------------------------------------------------------------------
+    | Execute PHP
+    |--------------------------------------------------------------------------
+    */
+
+    $command =
+        escapeshellarg($phpBinary)
         . ' -n '
         . escapeshellarg($tempPath)
         . ' 2>&1';
 
     exec($command, $output, $exitCode);
+
+    /*
+    |--------------------------------------------------------------------------
+    | Delete temporary file
+    |--------------------------------------------------------------------------
+    */
 
     if (file_exists($tempPath)) {
         unlink($tempPath);
@@ -67,9 +97,15 @@ class EditorController extends Controller
 
     $result = implode("\n", $output);
 
+    /*
+    |--------------------------------------------------------------------------
+    | Return execution result
+    |--------------------------------------------------------------------------
+    */
+
     return response()->json([
         'success' => $exitCode === 0,
-        'output' => $result ?: 'Program finished successfully with no output.',
+        'output' => $result,
         'errors' => $exitCode !== 0 ? $result : '',
         'exit_code' => $exitCode,
     ]);
