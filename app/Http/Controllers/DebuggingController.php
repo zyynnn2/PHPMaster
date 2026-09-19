@@ -37,11 +37,9 @@ class DebuggingController extends Controller
         $numberedCode = '';
 
         foreach ($lines as $index => $line) {
-            $lineNumber = $index + 1;
-
             $numberedCode .= sprintf(
                 "%d | %s\n",
-                $lineNumber,
+                $index + 1,
                 $line
             );
         }
@@ -55,7 +53,38 @@ class DebuggingController extends Controller
         $filename = 'php_master_debug_' . uniqid() . '.php';
         $tempPath = storage_path('app/' . $filename);
 
-        file_put_contents($tempPath, $code);
+        if (file_put_contents($tempPath, $code) === false) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unable to create temporary PHP file.',
+            ], 500);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Find PHP executable
+        |--------------------------------------------------------------------------
+        */
+
+        $phpBinary = PHP_BINARY;
+
+        if (!$phpBinary || !is_executable($phpBinary)) {
+            $phpBinary = trim(
+                (string) shell_exec('command -v php')
+            );
+        }
+
+        if (!$phpBinary) {
+
+            if (file_exists($tempPath)) {
+                unlink($tempPath);
+            }
+
+            return response()->json([
+                'success' => false,
+                'message' => 'PHP executable could not be found on the server.',
+            ], 500);
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -67,10 +96,13 @@ class DebuggingController extends Controller
         $exitCode = 0;
 
         $command =
-            '"' . PHP_BINARY . '" -n "' . $tempPath . '"';
+            escapeshellarg($phpBinary)
+            . ' -n '
+            . escapeshellarg($tempPath)
+            . ' 2>&1';
 
         exec(
-            $command . ' 2>&1',
+            $command,
             $output,
             $exitCode
         );
@@ -97,7 +129,7 @@ class DebuggingController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | If PHP reports no error, return immediately
+        | No PHP error
         |--------------------------------------------------------------------------
         */
 
@@ -189,7 +221,9 @@ PROMPT;
         */
 
         try {
+
             $aiResponse = $this->gemini->generate($prompt);
+
         } catch (\Throwable $e) {
 
             Log::error('Gemini PHP Debugger Error', [
@@ -275,9 +309,20 @@ PROMPT;
         |--------------------------------------------------------------------------
         */
 
-        $error = trim($error, " \t\n\r\0\x0B*`");
-        $line = trim($line, " \t\n\r\0\x0B*`");
-        $fix = trim($fix, " \t\n\r\0\x0B*`");
+        $error = trim(
+            $error,
+            " \t\n\r\0\x0B*`"
+        );
+
+        $line = trim(
+            $line,
+            " \t\n\r\0\x0B*`"
+        );
+
+        $fix = trim(
+            $fix,
+            " \t\n\r\0\x0B*`"
+        );
 
         /*
         |--------------------------------------------------------------------------
