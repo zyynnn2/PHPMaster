@@ -555,10 +555,6 @@ function clearLessonForm() {
         );
 
 
-    const durationInput =
-        document.getElementById(
-            'lessonDuration'
-        );
 
 
     if (titleInput) {
@@ -579,9 +575,6 @@ function clearLessonForm() {
     }
 
 
-    if (durationInput) {
-        durationInput.value = '';
-    }
 
 
     const pagesContainer =
@@ -788,9 +781,7 @@ function renderLessons(lessons) {
                 'beginner';
 
 
-            const duration =
-                lesson.duration ||
-                '30 min';
+            
 
 
             const createdAt =
@@ -873,15 +864,7 @@ function renderLessons(lessons) {
                         </span>
 
 
-                        <span>
-
-                            <i class="far fa-clock"></i>
-
-                            ${escapeHtml(
-                                duration
-                            )}
-
-                        </span>
+                    
 
 
                         <span>
@@ -961,11 +944,6 @@ async function createLesson() {
         );
 
 
-    const durationInput =
-        document.getElementById(
-            'lessonDuration'
-        );
-
 
     const title =
         titleInput?.value.trim() || '';
@@ -980,8 +958,7 @@ async function createLesson() {
         'beginner';
 
 
-    const duration =
-        durationInput?.value.trim() || '';
+  
 
 
     if (!title) {
@@ -1050,9 +1027,7 @@ async function createLesson() {
 
                     difficulty,
 
-                    duration:
-                        duration ||
-                        '30 min',
+                
 
                     pages
 
@@ -1516,21 +1491,7 @@ async function openEditLesson(id) {
         }
 
 
-        const editDuration =
-            document.getElementById(
-                'editDuration'
-            );
-
-
-        if (editDuration) {
-
-            editDuration.style.display =
-                'block';
-
-            editDuration.value =
-                lesson.duration || '';
-
-        }
+        
 
 
         const pagesContainer =
