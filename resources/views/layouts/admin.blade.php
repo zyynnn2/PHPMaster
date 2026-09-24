@@ -50,7 +50,7 @@
        class="nav-item {{ request()->routeIs('admin.exercises') ? 'active' : '' }}">
 
         <i class="fas fa-code"></i>
-        <span>Manage Exercises</span>
+        <span>Manage Exercise</span>
 
     </a>
 
