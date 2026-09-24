@@ -254,7 +254,7 @@ Route::middleware('check.user')->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     Route::get('/templates', [AdminTemplateController::class, 'page'])
-        ->name('admin.template');
+        ->name('admin.templates');
 
     Route::get('/templates/data', [AdminTemplateController::class, 'index'])
         ->name('admin.templates.data');
