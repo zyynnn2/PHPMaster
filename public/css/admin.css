@@ -1469,3 +1469,24 @@ body {
 .sidebar a {
     text-decoration: none;
 }
+
+.dashboard-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    text-decoration: none !important;
+}
+
+.dashboard-action:hover {
+    text-decoration: none !important;
+}
+
+.management-card {
+    text-decoration: none;
+    color: inherit;
+}
+
+.management-card:hover {
+    text-decoration: none;
+}
