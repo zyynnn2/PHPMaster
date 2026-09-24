@@ -32,45 +32,45 @@
         </div>
 
         <div class="nav-section">
- <a href="{{ route('admin.dashboard') }}"
-               class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
-                <i class="fas fa-home"></i>
-                <span>Manage Lessons</span>
+    <a href="{{ route('admin.dashboard') }}"
+       class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
-            </a>
-            <div class="nav-title">
-                <i class="fas fa-graduation-cap"></i>
-                Content Management
-            </div>
+        <i class="fas fa-home"></i>
+        <span>Admin Dashboard</span>
 
-            <a href="{{ route('admin.lessons') }}"
-               class="nav-item {{ request()->routeIs('admin.lessons') ? 'active' : '' }}">
+    </a>
 
-                <i class="fas fa-book-open"></i>
-                <span>Manage Lessons</span>
+    <div class="nav-title">
+        <i class="fas fa-graduation-cap"></i>
+        Content Management
+    </div>
 
-            </a>
+    <a href="{{ route('admin.lessons') }}"
+       class="nav-item {{ request()->routeIs('admin.lessons') ? 'active' : '' }}">
 
-            <a href="{{ route('admin.exercises') }}"
-               class="nav-item {{ request()->routeIs('admin.exercises') ? 'active' : '' }}">
+        <i class="fas fa-book-open"></i>
+        <span>Manage Lessons</span>
 
-                <i class="fas fa-code"></i>
-                <span>Manage Exercises</span>
+    </a>
 
-            </a>
+    <a href="{{ route('admin.exercises') }}"
+       class="nav-item {{ request()->routeIs('admin.exercises') ? 'active' : '' }}">
 
-            <a href="{{ route('admin.template') }}"
-               class="nav-item {{ request()->routeIs('admin.template') ? 'active' : '' }}">
+        <i class="fas fa-code"></i>
+        <span>Manage Exercises</span>
 
-                <i class="fas fa-layer-group"></i>
-                <span>Manage Template</span>
+    </a>
 
-            </a>
+    <a href="{{ route('admin.template') }}"
+       class="nav-item {{ request()->routeIs('admin.template') ? 'active' : '' }}">
 
-            
+        <i class="fas fa-layer-group"></i>
+        <span>Manage Templates</span>
 
-        </div>
+    </a>
+
+</div>
 
         <div class="sidebar-footer">
 
