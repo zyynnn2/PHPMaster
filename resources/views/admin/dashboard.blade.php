@@ -6,18 +6,6 @@
 
 @section('content')
 
-{{-- YOUR EXISTING DASHBOARD CONTENT HERE --}}
-
-<div class="existing-content-section">
-
-    <div class="section-header">
-        <div>
-            <h2>Existing Content</h2>
-            <p>Manage the learning content available to students.</p>
-        </div>
-    </div>
-
-    <div class="existing-content-grid">
 {{-- EXISTING CONTENT --}}
 <div class="existing-content-section">
 
