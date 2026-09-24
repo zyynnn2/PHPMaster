@@ -63,18 +63,6 @@
             </option>
         </select>
 
-        {{-- DURATION --}}
-        <label for="lessonDuration">
-            Duration
-        </label>
-
-        <input
-            type="text"
-            id="lessonDuration"
-            class="form-input"
-            placeholder="Duration (e.g., 45 minutes)"
-        >
-
 
         {{-- =====================================================
              LESSON PAGES
@@ -340,18 +328,7 @@
             </select>
 
 
-            {{-- DURATION --}}
-
-            <label for="editDuration">
-                Duration
-            </label>
-
-            <input
-                type="text"
-                id="editDuration"
-                class="form-input"
-                placeholder="Duration (e.g., 45 minutes)"
-            >
+        
 
 
             {{-- =================================================
