@@ -6,66 +6,67 @@
 
 @section('content')
 
-{{-- EXISTING CONTENT --}}
-<div class="existing-content-section">
+<div class="management-grid">
 
-    <div class="section-header">
-        <h2>Existing Content</h2>
-        <p>Manage the learning content available to students.</p>
+    {{-- EXISTING LESSONS --}}
+    <div class="management-card">
+
+        <h3>
+            <i class="fas fa-book-open"></i>
+            Existing Lessons
+        </h3>
+
+        <p>
+            Manage and organize the PHP lessons available to students.
+        </p>
+
+        <a href="{{ route('admin.lessons') }}" class="dashboard-action">
+            Manage Lessons
+            <i class="fas fa-arrow-right"></i>
+        </a>
+
     </div>
 
-    <div class="management-grid">
 
-        {{-- LESSONS --}}
-        <a href="{{ route('admin.lessons') }}" class="management-card">
+    {{-- EXISTING EXERCISES --}}
+    <div class="management-card">
 
-            <div class="card-icon">
-                <i class="fas fa-book-open"></i>
-            </div>
+        <h3>
+            <i class="fas fa-list-ul"></i>
+            Existing Exercises
+        </h3>
 
-            <h3>Lessons</h3>
+        <p>
+            Manage and organize the coding exercises available to students.
+        </p>
 
-            <p>
-                Manage PHP lessons and lesson content.
-            </p>
-
+        <a href="{{ route('admin.exercises') }}" class="dashboard-action">
+            Manage Exercises
+            <i class="fas fa-arrow-right"></i>
         </a>
 
-
-        {{-- EXERCISES --}}
-        <a href="{{ route('admin.exercises') }}" class="management-card">
-
-            <div class="card-icon">
-                <i class="fas fa-code"></i>
-            </div>
-
-            <h3>Exercises</h3>
-
-            <p>
-                Manage PHP coding exercises.
-            </p>
-
-        </a>
+    </div>
 
 
-        {{-- TEMPLATES --}}
-        <a href="{{ route('admin.templates') }}" class="management-card">
+    {{-- EXISTING TEMPLATES --}}
+    <div class="management-card">
 
-            <div class="card-icon">
-                <i class="fas fa-layer-group"></i>
-            </div>
+        <h3>
+            <i class="fas fa-layer-group"></i>
+            Existing Templates
+        </h3>
 
-            <h3>Templates</h3>
+        <p>
+            Manage and organize the project templates available to students.
+        </p>
 
-            <p>
-                Manage project templates for students.
-            </p>
-
+        <a href="{{ route('admin.templates') }}" class="dashboard-action">
+            Manage Templates
+            <i class="fas fa-arrow-right"></i>
         </a>
 
     </div>
 
 </div>
-
 
 @endsection
