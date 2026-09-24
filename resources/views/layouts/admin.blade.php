@@ -54,8 +54,8 @@
 
     </a>
 
-    <a href="{{ route('admin.template') }}"
-       class="nav-item {{ request()->routeIs('admin.template') ? 'active' : '' }}">
+    <a href="{{ route('admin.templates') }}"
+       class="nav-item {{ request()->routeIs('admin.templates') ? 'active' : '' }}">
 
         <i class="fas fa-layer-group"></i>
         <span>Manage Templates</span>
