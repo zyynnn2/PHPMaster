@@ -32,7 +32,13 @@
         </div>
 
         <div class="nav-section">
+ <a href="{{ route('admin.dashboard') }}"
+               class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
 
+                <i class="fas fa-home"></i>
+                <span>Manage Lessons</span>
+
+            </a>
             <div class="nav-title">
                 <i class="fas fa-graduation-cap"></i>
                 Content Management
