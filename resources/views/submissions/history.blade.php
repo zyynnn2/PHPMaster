@@ -101,7 +101,7 @@
                             @elseif($submission->status === 'failed')
 
                                 <span class="badge badge-hard">
-                                    Needs Improvement
+                                    Failed
                                 </span>
 
                             @else
