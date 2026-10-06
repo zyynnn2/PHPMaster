@@ -28,11 +28,12 @@
 
 
     <!-- EXERCISE INFORMATION -->
-    <div class="management-card">
+    <div class="exercise-detail-card">
 
-        <div class="item-header">
+        <!-- EXERCISE HEADER -->
+        <div class="exercise-detail-header">
 
-            <h2>
+            <h2 class="exercise-detail-title">
                 <i class="fas fa-code"></i>
                 {{ $exercise->title }}
             </h2>
@@ -45,14 +46,14 @@
 
 
         <!-- DESCRIPTION -->
-        <div style="margin-top:20px;">
+        <div class="exercise-detail-section">
 
             <h3>
                 <i class="fas fa-info-circle"></i>
                 Description
             </h3>
 
-            <p style="margin-top:10px;">
+            <p class="exercise-detail-description">
                 {{ $exercise->description ?? 'No description provided.' }}
             </p>
 
@@ -62,21 +63,18 @@
         <!-- INSTRUCTIONS -->
         @if(!empty($exercise->instructions))
 
-            <div style="margin-top:30px;">
+            <div class="exercise-detail-section">
 
                 <h3>
                     <i class="fas fa-list-check"></i>
                     Instructions
                 </h3>
 
-                <p
-                    style="
-                        margin-top:10px;
-                        white-space:pre-wrap;
-                    "
-                >
-                    {{ $exercise->instructions }}
-                </p>
+                <div class="exercise-instructions-box">
+                    <p class="exercise-detail-instructions">
+                        {{ $exercise->instructions }}
+                    </p>
+                </div>
 
             </div>
 
@@ -84,30 +82,20 @@
 
 
         <!-- STARTER CODE -->
-        <div style="margin-top:30px;">
+        <div class="exercise-detail-section">
 
             <h3>
                 <i class="fas fa-file-code"></i>
                 Starter Code
             </h3>
 
-            <pre
-                style="
-                    margin-top:15px;
-                    padding:20px;
-                    border-radius:10px;
-                    overflow:auto;
-                    background:#111827;
-                    color:#f3f4f6;
-                    white-space:pre-wrap;
-                "
-            ><code>{{ $exercise->starter_code }}</code></pre>
+            <pre class="exercise-code-box"><code>{{ $exercise->starter_code }}</code></pre>
 
         </div>
 
 
         <!-- START CODING -->
-        <div style="margin-top:30px;">
+        <div class="exercise-start-section">
 
             <button
                 type="button"
@@ -160,14 +148,7 @@
 
 
             <!-- BUTTONS -->
-            <div
-                style="
-                    display:flex;
-                    gap:10px;
-                    margin-top:15px;
-                    flex-wrap:wrap;
-                "
-            >
+            <div class="exercise-action-buttons">
 
                 <button
                     type="submit"
@@ -193,9 +174,6 @@
         </form>
 
     </div>
-
-
-
 
 </div>
 
