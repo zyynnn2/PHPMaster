@@ -275,7 +275,7 @@
 
         <div class="modal-body">
 
-            {{-- TITLE --}}
+            {{-- LESSON TITLE --}}
 
             <label for="editTitle">
                 Lesson Title
@@ -326,9 +326,6 @@
                 </option>
 
             </select>
-
-
-        
 
 
             {{-- =================================================
@@ -389,7 +386,9 @@
         </div>
 
 
-        {{-- MODAL FOOTER --}}
+        {{-- =================================================
+             MODAL FOOTER
+        ================================================== --}}
 
         <div class="modal-footer">
 
@@ -415,13 +414,5 @@
     </div>
 
 </div>
-
-
-@endsection
-
-
-@section('scripts')
-
-<script src="{{ asset('js/adminLesson.js') }}"></script>
 
 @endsection
