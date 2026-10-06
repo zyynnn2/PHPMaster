@@ -4257,3 +4257,55 @@ max-height: 45px;
     color: #ffffff !important;
     text-decoration: none !important;
 }
+.complete-lesson-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 50px;
+    padding: 14px 20px;
+
+    background: var(--primary-color, #4361ee);
+    color: #ffffff;
+
+    border: 1px solid var(--primary-color, #4361ee);
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.complete-lesson-button:hover {
+    background: var(--primary-dark, #3a56d4);
+    border-color: var(--primary-dark, #3a56d4);
+    color: #ffffff;
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+}
+
+.complete-button-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+.complete-button-arrow {
+    transition: transform 0.2s ease;
+}
+
+.complete-lesson-button:hover .complete-button-arrow {
+    transform: translateX(4px);
+}
