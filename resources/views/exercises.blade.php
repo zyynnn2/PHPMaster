@@ -75,30 +75,7 @@
                 </p>
 
 
-                <!-- STATUS -->
-                @if($exercise->is_completed)
-
-                    <div class="exercise-status completed">
-                        <i class="fas fa-check-circle"></i>
-                        Completed
-                    </div>
-
-                @elseif($exercise->is_unlocked)
-
-                    <div class="exercise-status unlocked">
-                        <i class="fas fa-unlock"></i>
-                        Unlocked
-                    </div>
-
-                @else
-
-                    <div class="exercise-status locked-status">
-                        <i class="fas fa-lock"></i>
-                        Locked
-                    </div>
-
-                @endif
-
+            
 
                 <!-- BUTTON -->
                 @if($exercise->is_unlocked)
