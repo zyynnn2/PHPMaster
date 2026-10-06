@@ -2,6 +2,70 @@
    PHP MASTER
    CLEANED & CONSOLIDATED STYLE SHEET
    ========================================================= */
+
+/* EXERCISE ACTION BUTTONS */
+
+#submitExerciseBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #4361ee;
+    color: #ffffff !important;
+    border: 1px solid #4361ee;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+#submitExerciseBtn:hover {
+    background: #3651d4;
+    border-color: #3651d4;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+}
+
+#submitExerciseBtn:active {
+    transform: translateY(0);
+}
+
+
+/* RESET BUTTON */
+
+#resetCodeBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--text-secondary, #cbd5e1);
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+#resetCodeBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #64748b;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#resetCodeBtn:active {
+    transform: translateY(0);
+}
 .complete-lesson-button {
     display: flex;
     align-items: center;
