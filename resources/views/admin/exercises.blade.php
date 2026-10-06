@@ -356,16 +356,14 @@
 
         
 
-            <button
-                type="button"
-                class="btn-add"
-                onclick="saveEdit()"
-            >
-
-                <i class="fas fa-save"></i>
-                Save Changes
-
-            </button>
+           <button
+    type="button"
+    class="btn-add"
+    onclick="alert('Save Changes clicked!')"
+>
+    <i class="fas fa-save"></i>
+    Save Changes
+</button>
 
         </div>
 
