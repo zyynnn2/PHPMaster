@@ -2,7 +2,39 @@
    PHP MASTER
    CLEANED & CONSOLIDATED STYLE SHEET
    ========================================================= */
+/* =========================================================
+   YOUR SOLUTION - MATCH STARTER CODE
+========================================================= */
 
+#codeEditor {
+    width: 100%;
+    min-height: 400px !important;
+    margin-top: 15px !important;
+    padding: 20px !important;
+
+    background: #111827 !important;
+    color: #f3f4f6 !important;
+
+    border: 1px solid rgba(255,255,255,.08) !important;
+    border-radius: 10px !important;
+
+    font-family: "Courier New", monospace !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#codeEditor::placeholder {
+    color: #64748b;
+}
+
+#codeEditor:focus {
+    border-color: rgba(67,97,238,.5) !important;
+    box-shadow: 0 0 0 3px rgba(67,97,238,.08);
+}
 
 /* =========================================================
    ROOT VARIABLES
