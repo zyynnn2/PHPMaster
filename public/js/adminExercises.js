@@ -596,7 +596,7 @@ async function deleteExercise(id) {
 // SAVE EDIT
 // ============================================================
 
-async function saveEdit() {
+async function saveExerciseChanges() {
 alert('saveEdit() is running');
     const id = window.editId;
 
