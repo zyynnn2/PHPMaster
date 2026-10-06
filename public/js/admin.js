@@ -1,4 +1,3 @@
-
 let editId = null;
 let editType = null;
 
@@ -8,7 +7,11 @@ let editType = null;
 // ============================================================
 
 function csrfToken() {
-    const meta = document.querySelector('meta[name="csrf-token"]');
+
+    const meta =
+        document.querySelector(
+            'meta[name="csrf-token"]'
+        );
 
     return meta
         ? meta.getAttribute('content')
@@ -38,48 +41,70 @@ async function apiRequest(url, options = {}) {
             options.method.toUpperCase()
         )
     ) {
-        headers['X-CSRF-TOKEN'] = csrfToken();
+        headers['X-CSRF-TOKEN'] =
+            csrfToken();
     }
 
-    const response = await fetch(url, {
-        ...options,
-        headers,
-        credentials: 'same-origin'
-    });
+    const response =
+        await fetch(
+            url,
+            {
+                ...options,
+                headers,
+                credentials: 'same-origin'
+            }
+        );
 
     let data = null;
 
     try {
-        data = await response.json();
+
+        data =
+            await response.json();
+
     } catch (error) {
+
         data = null;
+
     }
 
     if (!response.ok) {
 
-        let message = 'Something went wrong.';
+        let message =
+            'Something went wrong.';
 
         if (data?.errors) {
 
             const firstError =
-                Object.values(data.errors)[0];
+                Object.values(
+                    data.errors
+                )[0];
 
             if (
                 Array.isArray(firstError) &&
                 firstError.length
             ) {
-                message = firstError[0];
+
+                message =
+                    firstError[0];
+
             }
+
         }
 
         if (data?.message) {
-            message = data.message;
+
+            message =
+                data.message;
+
         }
 
         throw new Error(message);
+
     }
 
     return data;
+
 }
 
 
@@ -87,19 +112,29 @@ async function apiRequest(url, options = {}) {
 // NOTIFICATION
 // ============================================================
 
-function showNotification(message, type = 'info') {
+function showNotification(
+    message,
+    type = 'info'
+) {
 
     const notification =
-        document.getElementById('notification');
+        document.getElementById(
+            'notification'
+        );
 
     if (!notification) {
+
         alert(message);
+
         return;
+
     }
 
-    notification.textContent = message;
+    notification.textContent =
+        message;
 
-    notification.style.display = 'block';
+    notification.style.display =
+        'block';
 
     notification.style.borderLeftColor =
         type === 'success'
@@ -108,13 +143,21 @@ function showNotification(message, type = 'info') {
                 ? '#ef4444'
                 : '#f72585';
 
-    clearTimeout(notification._timer);
+    clearTimeout(
+        notification._timer
+    );
 
-    notification._timer = setTimeout(() => {
+    notification._timer =
+        setTimeout(
+            () => {
 
-        notification.style.display = 'none';
+                notification.style.display =
+                    'none';
 
-    }, 3000);
+            },
+            3000
+        );
+
 }
 
 
@@ -128,7 +171,9 @@ function escapeHtml(value) {
         value === null ||
         value === undefined
     ) {
+
         return '';
+
     }
 
     return String(value).replace(
@@ -136,16 +181,20 @@ function escapeHtml(value) {
         char => {
 
             const entities = {
+
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;',
                 '"': '&quot;',
                 "'": '&#039;'
+
             };
 
             return entities[char];
+
         }
     );
+
 }
 
 
@@ -156,20 +205,26 @@ function escapeHtml(value) {
 function formatDate(date) {
 
     if (!date) {
+
         return '';
+
     }
 
-    const parsedDate = new Date(date);
+    const parsedDate =
+        new Date(date);
 
     if (
         Number.isNaN(
             parsedDate.getTime()
         )
     ) {
+
         return '';
+
     }
 
     return parsedDate.toLocaleDateString();
+
 }
 
 
@@ -180,69 +235,96 @@ function formatDate(date) {
 function openModal() {
 
     const modal =
-        document.getElementById('editModal');
+        document.getElementById(
+            'editModal'
+        );
 
     if (!modal) {
+
         return;
+
     }
 
-    modal.classList.add('active');
+    modal.classList.add(
+        'active'
+    );
+
 }
 
 
 function closeModal() {
 
     const modal =
-        document.getElementById('editModal');
+        document.getElementById(
+            'editModal'
+        );
 
     if (modal) {
-        modal.classList.remove('active');
+
+        modal.classList.remove(
+            'active'
+        );
+
     }
 
     const editTitle =
-        document.getElementById('editTitle');
+        document.getElementById(
+            'editTitle'
+        );
 
     const editDesc =
-        document.getElementById('editDesc');
-
-    const editDuration =
-        document.getElementById('editDuration');
+        document.getElementById(
+            'editDesc'
+        );
 
     const editContent =
-        document.getElementById('editContent');
+        document.getElementById(
+            'editContent'
+        );
 
     const editCode =
-        document.getElementById('editCode');
+        document.getElementById(
+            'editCode'
+        );
 
     const editPages =
-        document.getElementById('editLessonPages');
+        document.getElementById(
+            'editLessonPages'
+        );
 
     if (editTitle) {
+
         editTitle.value = '';
+
     }
 
     if (editDesc) {
-        editDesc.value = '';
-    }
 
-    if (editDuration) {
-        editDuration.value = '';
+        editDesc.value = '';
+
     }
 
     if (editContent) {
+
         editContent.value = '';
+
     }
 
     if (editCode) {
+
         editCode.value = '';
+
     }
 
     if (editPages) {
+
         editPages.innerHTML = '';
+
     }
 
     editId = null;
     editType = null;
+
 }
 
 
@@ -253,20 +335,32 @@ function closeModal() {
 function initMobileSidebar() {
 
     const toggle =
-        document.getElementById('mobileToggle');
+        document.getElementById(
+            'mobileToggle'
+        );
 
     const sidebar =
-        document.getElementById('sidebar');
+        document.getElementById(
+            'sidebar'
+        );
 
     if (!toggle || !sidebar) {
+
         return;
+
     }
 
-    toggle.addEventListener('click', () => {
+    toggle.addEventListener(
+        'click',
+        () => {
 
-        sidebar.classList.toggle('active');
+            sidebar.classList.toggle(
+                'active'
+            );
 
-    });
+        }
+    );
+
 }
 
 
@@ -277,10 +371,14 @@ function initMobileSidebar() {
 function initSidebarLinks() {
 
     const sidebar =
-        document.getElementById('sidebar');
+        document.getElementById(
+            'sidebar'
+        );
 
     if (!sidebar) {
+
         return;
+
     }
 
     sidebar
@@ -299,6 +397,7 @@ function initSidebarLinks() {
             );
 
         });
+
 }
 
 
@@ -309,22 +408,31 @@ function initSidebarLinks() {
 function initModal() {
 
     const modal =
-        document.getElementById('editModal');
+        document.getElementById(
+            'editModal'
+        );
 
     if (!modal) {
+
         return;
+
     }
 
     modal.addEventListener(
         'click',
         event => {
 
-            if (event.target === modal) {
+            if (
+                event.target === modal
+            ) {
+
                 closeModal();
+
             }
 
         }
     );
+
 }
 
 
@@ -338,12 +446,17 @@ function initEscapeKey() {
         'keydown',
         event => {
 
-            if (event.key === 'Escape') {
+            if (
+                event.key === 'Escape'
+            ) {
+
                 closeModal();
+
             }
 
         }
     );
+
 }
 
 
@@ -359,7 +472,9 @@ async function loadOverview() {
         );
 
     if (!container) {
+
         return;
+
     }
 
     try {
@@ -404,6 +519,7 @@ async function loadOverview() {
                 class="stat-card"
                 onclick="window.location.href='/admin/lessons'"
             >
+
                 <div class="stat-value">
                     ${totalLessons}
                 </div>
@@ -412,6 +528,7 @@ async function loadOverview() {
                     <i class="fas fa-book-open"></i>
                     Total Lessons
                 </div>
+
             </div>
 
 
@@ -455,6 +572,7 @@ async function loadOverview() {
                 </div>
 
             </div>
+
         `;
 
     } catch (error) {
@@ -465,6 +583,7 @@ async function loadOverview() {
         );
 
     }
+
 }
 
 
@@ -493,15 +612,21 @@ document.addEventListener(
         console.log(
             'PHP Master Admin ready.'
         );
+
     }
 );
+
+
 // ============================================================
 // SAVE EDIT
 // ============================================================
 
 async function saveEdit() {
 
-    if (!editId || !editType) {
+    if (
+        !editId ||
+        !editType
+    ) {
 
         showNotification(
             'Nothing is being edited.',
@@ -509,7 +634,9 @@ async function saveEdit() {
         );
 
         return;
+
     }
+
 
     const titleElement =
         document.getElementById(
@@ -526,14 +653,18 @@ async function saveEdit() {
             'editDifficulty'
         );
 
+
     const title =
-        titleElement?.value.trim() || '';
+        titleElement?.value.trim() ||
+        '';
 
     const description =
-        descriptionElement?.value.trim() || '';
+        descriptionElement?.value.trim() ||
+        '';
 
     const difficulty =
-        difficultyElement?.value || '';
+        difficultyElement?.value ||
+        '';
 
 
     if (!title) {
@@ -544,6 +675,7 @@ async function saveEdit() {
         );
 
         return;
+
     }
 
 
@@ -555,23 +687,40 @@ async function saveEdit() {
     // LESSON
     // ========================================================
 
-    if (editType === 'lesson') {
-
     if (
-        ![
-            'beginner',
-            'intermediate',
-            'advanced'
-        ].includes(difficulty)
+        editType === 'lesson'
     ) {
+
+        if (
+            ![
+                'beginner',
+                'intermediate',
+                'advanced'
+            ].includes(difficulty)
+        ) {
+
+            showNotification(
+                'Please select a valid lesson difficulty.',
+                'error'
+            );
+
+            return;
+
+        }
 
 
         const pages =
             getEditPages();
 
 
-        if (!validateLessonPages(pages)) {
+        if (
+            !validateLessonPages(
+                pages
+            )
+        ) {
+
             return;
+
         }
 
 
@@ -579,19 +728,20 @@ async function saveEdit() {
             `/admin/lessons/${editId}`;
 
 
-       body = {
+        body = {
 
-    title,
+            title,
 
-    description:
-        description ||
-        'No description provided',
+            description:
+                description ||
+                'No description provided',
 
-    difficulty,
+            difficulty,
 
-    pages
+            pages
 
-};
+        };
+
     }
 
 
@@ -599,7 +749,9 @@ async function saveEdit() {
     // EXERCISE
     // ========================================================
 
-    else if (editType === 'exercise') {
+    else if (
+        editType === 'exercise'
+    ) {
 
         const starterCodeElement =
             document.getElementById(
@@ -607,7 +759,8 @@ async function saveEdit() {
             );
 
         const starterCode =
-            starterCodeElement?.value || '';
+            starterCodeElement?.value ||
+            '';
 
 
         if (
@@ -624,6 +777,7 @@ async function saveEdit() {
             );
 
             return;
+
         }
 
 
@@ -645,10 +799,13 @@ async function saveEdit() {
                 starterCode
 
         };
+
     }
 
     else {
+
         return;
+
     }
 
 
@@ -670,7 +827,9 @@ async function saveEdit() {
                 },
 
                 body:
-                    JSON.stringify(body)
+                    JSON.stringify(
+                        body
+                    )
 
             }
         );
@@ -690,10 +849,13 @@ async function saveEdit() {
                 : 'Exercise updated successfully.',
 
             'success'
+
         );
 
 
-        if (savedType === 'lesson') {
+        if (
+            savedType === 'lesson'
+        ) {
 
             await loadLessons();
 
@@ -715,5 +877,7 @@ async function saveEdit() {
             'Failed to update.',
             'error'
         );
+
     }
+
 }
