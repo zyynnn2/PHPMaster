@@ -3247,16 +3247,16 @@ select option {
 
     @media (max-width: 768px) {
 
+    @media (max-width: 768px) {
+
     .sidebar {
         height: 100dvh;
         max-height: 100dvh;
 
         transform: translateX(-100%);
-
         transition: var(--transition);
 
-        box-shadow:
-            10px 0 30px rgba(0, 0, 0, 0.25);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
 
         overflow-y: auto;
         overscroll-behavior-y: contain;
@@ -3269,15 +3269,17 @@ select option {
         transform: translateX(0);
     }
 
-}
-
     .main-content {
         width: 100%;
-
         margin-left: 0;
-
         padding: 15px;
+
+        /* IMPORTANT */
+        overflow: visible;
+        height: auto;
+        min-height: 100vh;
     }
+}
 
     .mobile-toggle {
         display: block;
@@ -4765,36 +4767,30 @@ max-height: 45px;
    MOBILE SCROLL BEHAVIOR
 ============================================================ */
 
-/* Smooth scrolling */
 html {
     scroll-behavior: smooth;
 }
 
-/* Sidebar has its own scroll */
 .sidebar {
     overflow-y: auto;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
 }
 
-/* Prevent sidebar scrolling from chaining to the page */
 .sidebar.active {
     overscroll-behavior: contain;
 }
 
-/* Mobile main page scrolling */
 @media (max-width: 768px) {
 
-    .main-content {
-        overflow-x: hidden;
+    .sidebar {
+        height: 100dvh;
+        max-height: 100dvh;
+        padding-bottom: 30px;
+
         overflow-y: auto;
         overscroll-behavior-y: contain;
         -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
     }
 
-    .sidebar {
-        overscroll-behavior-y: contain;
-        -webkit-overflow-scrolling: touch;
-    }
 }
