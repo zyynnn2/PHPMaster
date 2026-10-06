@@ -2,6 +2,242 @@
    PHP MASTER
    CLEANED & CONSOLIDATED STYLE SHEET
    ========================================================= */
+/* =========================================================
+   EXERCISE DETAIL
+========================================================= */
+
+.exercise-detail-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 24px;
+}
+
+
+/* HEADER */
+
+.exercise-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.exercise-detail-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.exercise-detail-title i {
+    color: var(--primary-color);
+}
+
+
+/* SECTIONS */
+
+.exercise-detail-section {
+    margin-top: 25px;
+}
+
+.exercise-detail-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.exercise-detail-section h3 i {
+    color: var(--primary-color);
+}
+
+
+/* DESCRIPTION */
+
+.exercise-detail-description {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* INSTRUCTIONS */
+
+.exercise-instructions-box {
+    padding: 18px;
+    background: rgba(67, 97, 238, 0.06);
+    border: 1px solid rgba(67, 97, 238, 0.15);
+    border-radius: 10px;
+}
+
+.exercise-detail-instructions {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+
+/* STARTER CODE */
+
+.exercise-code-box {
+    margin: 15px 0 0;
+    padding: 20px;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.exercise-code-box code {
+    color: #f3f4f6;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* START CODING */
+
+.exercise-start-section {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* EDITOR BUTTONS */
+
+.exercise-action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* START CODING */
+
+#startCodingBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 20px;
+    background: #4361ee;
+    color: #ffffff !important;
+    border: 1px solid #4361ee;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#startCodingBtn:hover {
+    background: #3651d4;
+    border-color: #3651d4;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+}
+
+
+/* SUBMIT */
+
+#submitExerciseBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: #4361ee;
+    color: #ffffff !important;
+    border: 1px solid #4361ee;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#submitExerciseBtn:hover {
+    background: #3651d4;
+    border-color: #3651d4;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.25);
+}
+
+
+/* RESET */
+
+#resetCodeBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 12px 18px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#resetCodeBtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: #64748b;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .exercise-detail-card {
+        padding: 18px;
+    }
+
+    .exercise-detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .exercise-detail-title {
+        font-size: 19px;
+    }
+
+    .exercise-action-buttons {
+        flex-direction: column;
+    }
+
+    #submitExerciseBtn,
+    #resetCodeBtn,
+    #startCodingBtn {
+        width: 100%;
+    }
+
+}
+
 /* EXERCISE CARDS */
 
 .exercises-grid {
