@@ -4766,24 +4766,3 @@ max-height: 45px;
 html {
     scroll-behavior: smooth;
 }
-
-.sidebar {
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-}
-
-.sidebar.active {
-    overscroll-behavior: contain;
-}
-
-@media (max-width: 768px) {
-    .sidebar {
-        height: 100dvh;
-        max-height: 100dvh;
-        padding-bottom: 30px;
-        overflow-y: auto;
-        overscroll-behavior-y: contain;
-        -webkit-overflow-scrolling: touch;
-    }
-}
