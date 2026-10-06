@@ -2,7 +2,112 @@
    PHP MASTER
    CLEANED & CONSOLIDATED STYLE SHEET
    ========================================================= */
+/* EXERCISE CARDS */
 
+.exercises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.exercise-card {
+    display: flex;
+    flex-direction: column;
+    height: 280px;
+    min-height: 280px;
+    max-height: 280px;
+    padding: 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.exercise-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(67, 97, 238, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+/* HEADER */
+
+.exercise-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.exercise-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary-color);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+
+/* TITLE */
+
+.exercise-title {
+    margin: 0 0 10px;
+    line-height: 1.35;
+    min-height: 44px;
+    max-height: 44px;
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+
+/* DESCRIPTION */
+
+.exercise-description {
+    height: 65px;
+    min-height: 65px;
+    max-height: 65px;
+    margin: 0;
+    line-height: 1.5;
+    color: var(--text-muted);
+    overflow: hidden;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+
+/* BUTTON STAYS AT BOTTOM */
+
+.exercise-card .exercise-button {
+    margin-top: auto;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .exercises-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-card {
+        height: auto;
+        min-height: 280px;
+        max-height: none;
+    }
+}
 /* EXERCISE ACTION BUTTONS */
 
 #submitExerciseBtn {
