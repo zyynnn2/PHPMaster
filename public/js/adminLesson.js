@@ -11,14 +11,6 @@ let currentLessonPage = 1;
 
 
 // ============================================================
-// EDIT STATE
-// ============================================================
-
-let editId = null;
-let editType = null;
-
-
-// ============================================================
 // GET LESSON PAGES
 // ============================================================
 
@@ -131,6 +123,10 @@ function addLessonPage() {
     }
 
 
+    // IMPORTANT:
+    // Only calculate the page number here.
+    // Do NOT duplicate this declaration.
+
     const pageNumber =
         container.querySelectorAll(
             '.lesson-page-editor'
@@ -179,7 +175,6 @@ function addLessonPage() {
             Page Title
         </label>
 
-
         <input
             type="text"
             class="form-input page-title"
@@ -191,7 +186,6 @@ function addLessonPage() {
             Page Content
         </label>
 
-
         <textarea
             class="form-textarea page-content"
             placeholder="Write the content for this lesson page..."
@@ -202,6 +196,8 @@ function addLessonPage() {
 
     container.appendChild(page);
 
+
+    // Show newly created page
 
     showLessonPage(pageNumber);
 }
@@ -290,6 +286,8 @@ function updateLessonPageNavigation() {
         pages.length;
 
 
+    // Page indicator
+
     if (indicator) {
 
         indicator.textContent =
@@ -298,6 +296,8 @@ function updateLessonPageNavigation() {
     }
 
 
+    // Previous
+
     if (previousButton) {
 
         previousButton.disabled =
@@ -305,6 +305,8 @@ function updateLessonPageNavigation() {
 
     }
 
+
+    // Next
 
     if (nextButton) {
 
@@ -406,6 +408,9 @@ function removeLessonPage(button) {
 
         page.remove();
 
+
+        // If the removed page was before
+        // the current page, move current page back.
 
         if (
             removedPageNumber <=
@@ -511,6 +516,8 @@ function renumberLessonPages() {
     });
 
 
+    // Make sure current page is valid
+
     if (
         currentLessonPage >
         pages.length
@@ -548,6 +555,8 @@ function clearLessonForm() {
         );
 
 
+
+
     if (titleInput) {
         titleInput.value = '';
     }
@@ -566,6 +575,8 @@ function clearLessonForm() {
     }
 
 
+
+
     const pagesContainer =
         document.getElementById(
             'lessonPages'
@@ -576,6 +587,8 @@ function clearLessonForm() {
         return;
     }
 
+
+    // Reset back to Page 1
 
     pagesContainer.innerHTML = `
 
@@ -601,7 +614,6 @@ function clearLessonForm() {
                 Page Title
             </label>
 
-
             <input
                 type="text"
                 class="form-input page-title"
@@ -612,7 +624,6 @@ function clearLessonForm() {
             <label>
                 Page Content
             </label>
-
 
             <textarea
                 class="form-textarea page-content"
@@ -679,9 +690,7 @@ async function loadLessons() {
         );
 
 
-        if (typeof loadOverview === 'function') {
-            loadOverview();
-        }
+        loadOverview();
 
 
     } catch (error) {
@@ -772,6 +781,9 @@ function renderLessons(lessons) {
                 'beginner';
 
 
+            
+
+
             const createdAt =
                 formatDate(
                     lesson.created_at
@@ -852,6 +864,9 @@ function renderLessons(lessons) {
                         </span>
 
 
+                    
+
+
                         <span>
 
                             <i class="far fa-calendar"></i>
@@ -929,6 +944,7 @@ async function createLesson() {
         );
 
 
+
     const title =
         titleInput?.value.trim() || '';
 
@@ -940,6 +956,9 @@ async function createLesson() {
     const difficulty =
         difficultyInput?.value ||
         'beginner';
+
+
+  
 
 
     if (!title) {
@@ -1007,6 +1026,8 @@ async function createLesson() {
                         'No description provided',
 
                     difficulty,
+
+                
 
                     pages
 
@@ -1172,7 +1193,6 @@ function addEditPage(pageData = {}) {
             Page Title
         </label>
 
-
         <input
             type="text"
             class="form-input page-title"
@@ -1186,7 +1206,6 @@ function addEditPage(pageData = {}) {
         <label>
             Page Content
         </label>
-
 
         <textarea
             class="form-textarea page-content"
@@ -1472,6 +1491,9 @@ async function openEditLesson(id) {
         }
 
 
+        
+
+
         const pagesContainer =
             document.getElementById(
                 'editLessonPages'
@@ -1571,20 +1593,14 @@ async function openEditLesson(id) {
     }
 
 }
-
-
 // ============================================================
 // SAVE EDITED LESSON
 // ============================================================
 
 async function saveEdit() {
 
-    // Make sure a lesson is selected
-
-    if (
-        !editId ||
-        editType !== 'lesson'
-    ) {
+    // Make sure an item is selected
+    if (!editId || editType !== 'lesson') {
 
         showNotification(
             'No lesson selected for editing.',
@@ -1600,12 +1616,10 @@ async function saveEdit() {
             'editTitle'
         );
 
-
     const editDesc =
         document.getElementById(
             'editDesc'
         );
-
 
     const editDifficulty =
         document.getElementById(
@@ -1616,18 +1630,14 @@ async function saveEdit() {
     const title =
         editTitle?.value.trim() || '';
 
-
     const description =
         editDesc?.value.trim() || '';
 
-
     const difficulty =
-        editDifficulty?.value ||
-        'beginner';
+        editDifficulty?.value || 'beginner';
 
 
     // Validate title
-
     if (!title) {
 
         showNotification(
@@ -1640,7 +1650,6 @@ async function saveEdit() {
 
 
     // Validate difficulty
-
     if (
         ![
             'beginner',
@@ -1659,13 +1668,11 @@ async function saveEdit() {
 
 
     // Get edited pages
-
     const pages =
         getEditPages();
 
 
     // Validate pages
-
     if (
         !Array.isArray(pages) ||
         pages.length === 0
@@ -1753,12 +1760,6 @@ async function saveEdit() {
         await loadLessons();
 
 
-        // Reset edit state
-
-        editId = null;
-        editType = null;
-
-
     } catch (error) {
 
         console.error(
@@ -1777,7 +1778,6 @@ async function saveEdit() {
 
 }
 
-
 // ============================================================
 // INITIALIZE
 // ============================================================
@@ -1787,7 +1787,6 @@ document.addEventListener(
     function () {
 
         loadLessons();
-
 
         // Make sure Page 1 is displayed
 
