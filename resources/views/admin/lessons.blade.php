@@ -392,13 +392,7 @@
 
         <div class="modal-footer">
 
-            <button
-                type="button"
-                class="btn-secondary"
-                onclick="closeModal()"
-            >
-                Cancel
-            </button>
+           
 
             <button
     type="button"
