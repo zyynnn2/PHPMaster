@@ -557,30 +557,13 @@ async function saveEdit() {
 
     if (editType === 'lesson') {
 
-        const durationElement =
-            document.getElementById(
-                'editDuration'
-            );
-
-        const duration =
-            durationElement?.value.trim() || '';
-
-
-        if (
-            ![
-                'beginner',
-                'intermediate',
-                'advanced'
-            ].includes(difficulty)
-        ) {
-
-            showNotification(
-                'Please select a valid lesson difficulty.',
-                'error'
-            );
-
-            return;
-        }
+    if (
+        ![
+            'beginner',
+            'intermediate',
+            'advanced'
+        ].includes(difficulty)
+    ) {
 
 
         const pages =
@@ -596,23 +579,19 @@ async function saveEdit() {
             `/admin/lessons/${editId}`;
 
 
-        body = {
+       body = {
 
-            title,
+    title,
 
-            description:
-                description ||
-                'No description provided',
+    description:
+        description ||
+        'No description provided',
 
-            difficulty,
+    difficulty,
 
-            duration:
-                duration ||
-                '30 min',
+    pages
 
-            pages
-
-        };
+};
     }
 
 
