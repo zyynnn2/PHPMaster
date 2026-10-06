@@ -1123,7 +1123,145 @@ async function deleteLesson(id) {
 
 }
 
+// ============================================================
+// SAVE EDITED LESSON
+// ============================================================
 
+async function saveLessonChanges() {
+
+    if (!editId) {
+        showNotification(
+            'No lesson selected for editing.',
+            'error'
+        );
+        return;
+    }
+
+    const titleInput =
+        document.getElementById('editTitle');
+
+    const descriptionInput =
+        document.getElementById('editDesc');
+
+    const difficultyInput =
+        document.getElementById('editDifficulty');
+
+    const title =
+        titleInput?.value.trim() || '';
+
+    const description =
+        descriptionInput?.value.trim() || '';
+
+    const difficulty =
+        difficultyInput?.value || 'beginner';
+
+    const pages =
+        getEditPages();
+
+
+    // Validate title
+
+    if (!title) {
+        showNotification(
+            'Please enter a lesson title.',
+            'error'
+        );
+        return;
+    }
+
+
+    // Validate difficulty
+
+    if (
+        ![
+            'beginner',
+            'intermediate',
+            'advanced'
+        ].includes(difficulty)
+    ) {
+        showNotification(
+            'Please select a valid difficulty.',
+            'error'
+        );
+        return;
+    }
+
+
+    // Validate pages
+
+    if (
+        !validateLessonPages(pages)
+    ) {
+        return;
+    }
+
+
+    try {
+
+        await apiRequest(
+            `/admin/lessons/${editId}`,
+            {
+                method: 'PUT',
+
+                headers: {
+                    'Content-Type':
+                        'application/json',
+                    'Accept':
+                        'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    title,
+
+                    description:
+                        description ||
+                        'No description provided',
+
+                    difficulty,
+
+                    pages
+
+                })
+            }
+        );
+
+
+        showNotification(
+            'Lesson updated successfully!',
+            'success'
+        );
+
+
+        // Close modal
+
+        if (typeof closeModal === 'function') {
+            closeModal();
+        }
+
+
+        // Reload lessons
+
+        await loadLessons();
+
+
+    } catch (error) {
+
+        console.error(
+            'Save lesson changes error:',
+            error
+        );
+
+
+        showNotification(
+            error.message ||
+            'Failed to update lesson.',
+            'error'
+        );
+
+    }
+
+}
 // ============================================================
 // ADD EDIT PAGE
 // ============================================================
