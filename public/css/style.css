@@ -706,6 +706,20 @@ body {
         justify-content: center;
     }
 }
+
+.template-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.template-card .template-description {
+    flex: 1;
+}
+
+.template-card .btn-load-template {
+    margin-top: auto;
+}
 /* =========================================================
    DASHBOARD / GENERAL GRIDS
    ========================================================= */
@@ -722,7 +736,7 @@ body {
 
     gap: 20px;
 
-    align-items: start;
+    align-items: stretch;
 }
 
 .dashboard-card,
