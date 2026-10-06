@@ -4748,3 +4748,40 @@ max-height: 45px;
     text-decoration: none !important;
 }
 
+/* ============================================================
+   MOBILE SCROLL BEHAVIOR
+============================================================ */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sidebar has its own scroll */
+.sidebar {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent sidebar scrolling from chaining to the page */
+.sidebar.active {
+    overscroll-behavior: contain;
+}
+
+/* Mobile main page scrolling */
+@media (max-width: 768px) {
+
+    .main-content {
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+
+    .sidebar {
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+}
