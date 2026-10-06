@@ -359,7 +359,7 @@
           <button
     type="button"
     class="btn-add"
-    onclick="saveEdit()"
+    onclick="saveExerciseChanges()"
 >
     <i class="fas fa-save"></i>
     Save Changes
