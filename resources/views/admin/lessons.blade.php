@@ -401,13 +401,13 @@
             </button>
 
             <button
-                type="button"
-                class="btn-add"
-                onclick="saveEdit()"
-            >
-                <i class="fas fa-save"></i>
-                Save Changes
-            </button>
+    type="button"
+    class="btn-add"
+    onclick="saveLessonChanges()"
+>
+    <i class="fas fa-save"></i>
+    Save Changes
+</button>
 
         </div>
 
