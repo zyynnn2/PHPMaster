@@ -135,55 +135,7 @@
     </main>
 
 
-    <div id="editModal" class="modal">
-
-        <div class="modal-content">
-
-            <h3 id="modalTitle">
-                Edit Item
-            </h3>
-
-            <input type="text"
-                   id="editTitle"
-                   class="form-input"
-                   placeholder="Title">
-
-            <textarea id="editDesc"
-                      class="form-textarea"
-                      placeholder="Description"></textarea>
-
-            <select id="editDifficulty"
-                    class="form-select">
-            </select>
-
-            <input type="text"
-                   id="editDuration"
-                   class="form-input"
-                   placeholder="Duration"
-                   style="display:none;">
-
-            <textarea id="editCode"
-                      class="form-textarea"
-                      placeholder="Starter Code"
-                      style="display:none; min-height:120px;"></textarea>
-
-            <div class="modal-buttons">
-
-                <button class="btn-sm btn-delete"
-                        onclick="closeModal()">
-                    Cancel
-                </button>
-
-                <button class="btn-sm btn-edit"
-                        onclick="saveEdit()">
-                    Save Changes
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
+    
 
 
     <div id="notification" class="notification"></div>
