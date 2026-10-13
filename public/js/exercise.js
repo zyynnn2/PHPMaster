@@ -389,9 +389,7 @@ if (exerciseForm) {
     document
     .getElementById('submissionSuccessBtn')
     .addEventListener('click', function () {
-
-        window.location.href = window.exercisesUrl;
-
+        window.location.href = '/submissions/history';
     });
 }
 
