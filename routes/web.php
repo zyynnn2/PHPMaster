@@ -14,6 +14,7 @@ use App\Http\Controllers\TemplateController;
 use App\Http\Controllers\FilesController;
 use App\Http\Controllers\ProgressController;
 
+
 use App\Http\Controllers\Admin\ExerciseController as AdminExerciseController;
 use App\Http\Controllers\Admin\LessonController as AdminLessonController;
 use App\Http\Controllers\Admin\TemplateController as AdminTemplateController;
@@ -97,18 +98,38 @@ Route::get('/templates', [TemplateController::class, 'index'])
 */
 
 Route::get('/lessons', [LessonController::class, 'index'])
-    ->middleware('check.user')
     ->name('lessons');
 
+Route::get('/lessons/{lesson}/overview', [LessonController::class, 'overview'])
+    ->name('lessons.overview');
+
 Route::get('/lessons/{lesson}', [LessonController::class, 'show'])
-    ->middleware('check.user')
     ->name('lessons.show');
 
-Route::post('/lessons/{lesson}/complete', [LessonController::class, 'complete'])
-    ->middleware('check.user')
-    ->name('lessons.complete');
+Route::post(
+    '/lessons/{lesson}/topics/{lessonPage}/complete-reading',
+    [LessonController::class, 'completeReading']
+)->name('lessons.reading.complete');
 
+Route::post(
+    '/lessons/{lesson}/topics/{lessonPage}/quiz',
+    [LessonController::class, 'submitQuickQuiz']
+)->name('lessons.quick-quiz.submit');
 
+Route::post(
+    '/lessons/{lesson}/assessment',
+    [LessonController::class, 'submitAssessment']
+)->name('lessons.assessment.submit');
+
+Route::post(
+    '/lessons/{lesson}/complete',
+    [LessonController::class, 'complete']
+)->name('lessons.complete');
+
+Route::post(
+    '/lessons/{lesson}/topics/{lessonPage}/coding',
+    [LessonController::class, 'submitCodingActivity']
+)->name('lessons.coding.submit');
 /*
 |--------------------------------------------------------------------------
 | Learning - Student Exercises
@@ -203,7 +224,10 @@ Route::middleware('check.user')->group(function () {
         ->name('editor.save');
 
 });
-
+Route::post(
+    '/editor/check-syntax',
+    [EditorController::class, 'checkSyntax']
+)->middleware('check.user');
 
 /*
 |--------------------------------------------------------------------------

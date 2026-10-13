@@ -6,34 +6,101 @@
    YOUR SOLUTION - MATCH STARTER CODE
 ========================================================= */
 
-#codeEditor {
+/* MONACO EDITOR */
+#editorModule .code-editor-wrapper {
+    position: relative;
+    height: 420px;
+    min-height: 300px;
+}
+
+#editorModule #monacoEditor {
+    position: relative;
+    flex: 1;
+    min-width: 0;
     width: 100%;
-    min-height: 400px !important;
-    margin-top: 15px !important;
-    padding: 20px !important;
+    height: 100%;
+    min-height: 300px;
+    background: #111827;
+}
 
-    background: #111827 !important;
-    color: #f3f4f6 !important;
+#editorModule #monacoEditor .monaco-editor,
+#editorModule #monacoEditor .monaco-editor-background,
+#editorModule #monacoEditor .margin {
+    background-color: #111827;
+}
 
-    border: 1px solid rgba(255,255,255,.08) !important;
-    border-radius: 10px !important;
-
-    font-family: "Courier New", monospace !important;
-    font-size: 14px !important;
-    line-height: 1.7 !important;
-
-    resize: vertical;
+#editorModule #monacoEditor .monaco-editor {
     outline: none;
-    box-sizing: border-box;
 }
 
-#codeEditor::placeholder {
-    color: #64748b;
+/* The real textarea stays hidden; Monaco replaces it */
+#editorModule #codeEditor[hidden] {
+    display: none;
 }
 
-#codeEditor:focus {
-    border-color: rgba(67,97,238,.5) !important;
-    box-shadow: 0 0 0 3px rgba(67,97,238,.08);
+/* GENERATED AI CONTENT (dark) */
+#editorModule .ai-card-content {
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+}
+
+#editorModule .ai-card-content h1,
+#editorModule .ai-card-content h2,
+#editorModule .ai-card-content h3,
+#editorModule .ai-card-content h4,
+#editorModule .ai-card-content strong {
+    color: #f1f5f9;
+}
+
+#editorModule .ai-card-content p,
+#editorModule .ai-card-content li {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+#editorModule .ai-card-content pre {
+    padding: 12px;
+    border: 1px solid #273449;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #e5e7eb;
+    white-space: pre-wrap;
+}
+
+#editorModule .ai-card-content code {
+    color: #93c5fd;
+    font-family: Consolas, "Courier New", monospace;
+}
+
+#editorModule .ai-card-content pre code {
+    color: inherit;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    #editorModule .editor-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    #editorModule .editor-header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    #editorModule .editor-actions {
+        width: 100%;
+    }
+
+    #editorModule .editor-btn {
+        flex: 1;
+        padding: 0 8px;
+    }
+
+    #editorModule .code-editor-wrapper {
+        height: 360px;
+    }
 }
 
 /* =========================================================
@@ -3292,42 +3359,13 @@ select option {
 
     background: #111827;
 }
-
-#editorModule .line-numbers {
-    width: 52px;
-
-    padding: 18px 12px 18px 0;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: flex-end;
-
-    background: #0f172a;
-
-    border-right: 1px solid #273449;
-
-    color: #64748b;
-
-    font-family:
-        "SFMono-Regular",
-        Consolas,
-        "Liberation Mono",
-        Menlo,
-        monospace;
-
-    font-size: 13px;
-
-    line-height: 24px;
-
-    user-select: none;
-
-    flex-shrink: 0;
-}
-
-#editorModule .line-numbers span {
-    height: 24px;
+#editorModule #monacoEditor .line-numbers {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    height: auto;
 }
 
 #editorModule #codeEditor {
